@@ -17,7 +17,7 @@ In the repository, go to Settings → Pages → Build and deployment → Source:
 ## Files
 
 - `js/engine.js`: the game rules (no browser code)
-- `js/levels.js`: the 20 levels
+- `js/levels.js`: the 21 levels (open fields)
 - `js/render.js`: the isometric drawing
 - `js/game.js`: the interface, animation and saved progress
 - `tests/test.js`: checks that every level can be solved within its slot limits (`node tests/test.js`)

@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever files change so phones pick up the update.
-const VERSION = 'sproutbot-v1';
+const VERSION = 'sproutbot-v2';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/engine.js', 'js/levels.js',
   'js/render.js', 'js/game.js', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 

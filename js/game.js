@@ -19,7 +19,7 @@
   const SPEEDS = [1, 2, 4];
 
   // ---------- saved progress ----------
-  const STORE = 'sproutbot.v1';
+  const STORE = 'sproutbot.v2'; // v2: open-field levels
   const save = Object.assign({ current: 0, solved: {}, programs: {}, speed: 0 },
     JSON.parse(localStorage.getItem(STORE) || '{}'));
   const persist = () => localStorage.setItem(STORE, JSON.stringify(save));
