@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#2f5d3a">
+  <meta name="description" content="Program a little garden robot to water every seed.">
+  <title>Sprout Bot</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <button id="menuBtn" class="iconbtn" aria-label="Levels">☰</button>
+      <div id="title"><span id="levelNum"></span><span id="levelName"></span></div>
+      <button id="helpBtn" class="iconbtn" aria-label="How to play">?</button>
+    </header>
+
+    <main id="boardWrap">
+      <canvas id="board"></canvas>
+      <div id="hint"></div>
+      <div id="toast" class="hidden"></div>
+    </main>
+
+    <section id="controls">
+      <div id="programs"></div>
+      <div id="palette"></div>
+      <div id="runbar">
+        <button id="clearBtn" class="ghost">Clear</button>
+        <button id="speedBtn" class="ghost">1×</button>
+        <button id="stepBtn" class="ghost">Step</button>
+        <button id="runBtn" class="primary">▶ Run</button>
+      </div>
+    </section>
+
+    <div id="levelSelect" class="overlay hidden">
+      <div class="sheet">
+        <h2>Gardens</h2>
+        <div id="levelGrid"></div>
+        <button class="ghost close">Close</button>
+      </div>
+    </div>
+
+    <div id="helpSheet" class="overlay hidden">
+      <div class="sheet">
+        <h2>How to play</h2>
+        <p>Water every seed. Build a program from the commands, then press <b>Run</b>.</p>
+        <ul class="legend">
+          <li><span class="cmd c-F">↑</span> Roll forward one tile, on the same level only</li>
+          <li><span class="cmd c-L">↰</span> Turn left</li>
+          <li><span class="cmd c-R">↱</span> Turn right</li>
+          <li><span class="cmd c-J">⤴</span> Hop forward: up one step, or down any drop</li>
+          <li><span class="cmd c-W">💧</span> Water the seed you're standing on</li>
+          <li><span class="cmd c-P1">A</span><span class="cmd c-P2">B</span> Run helper A or B</li>
+        </ul>
+        <p>Tap a command to add it to the highlighted row. Tap a row to choose where commands go. Tap a placed command to remove it.</p>
+        <p>A helper can call itself to repeat forever. The bot stops as soon as the whole garden blooms.</p>
+        <button class="ghost close">Got it</button>
+      </div>
+    </div>
+
+    <div id="winSheet" class="overlay hidden">
+      <div class="sheet center">
+        <div class="bigflower">🌼</div>
+        <h2>Garden in bloom!</h2>
+        <p id="winText"></p>
+        <div class="row">
+          <button id="replayBtn" class="ghost">Stay</button>
+          <button id="nextBtn" class="primary">Next garden →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
