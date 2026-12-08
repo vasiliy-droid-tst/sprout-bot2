@@ -327,6 +327,10 @@
     if (levelIndex < LEVELS.length - 1) loadLevel(levelIndex + 1); else showLevels();
   };
   window.addEventListener('resize', () => renderer.resize());
+  if (renderer.resetView) {
+    $('#viewBtn').classList.remove('hidden');
+    $('#viewBtn').onclick = () => renderer.resetView();
+  }
 
   loadLevel(levelIndex);
   if (!localStorage.getItem(STORE + '.seenHelp')) {

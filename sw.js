@@ -1,7 +1,7 @@
 // Offline cache. Bump VERSION whenever files change so phones pick up the update.
-const VERSION = 'sproutbot-v2';
+const VERSION = 'sproutbot-v3';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/engine.js', 'js/levels.js',
-  'js/render.js', 'js/game.js', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'js/render.js', 'js/render3d.js', 'vendor/three/three.min.js', 'js/game.js', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

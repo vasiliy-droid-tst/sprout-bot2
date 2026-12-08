@@ -22,6 +22,7 @@
     <main id="boardWrap">
       <canvas id="board"></canvas>
       <div id="hint"></div>
+      <button id="viewBtn" class="iconbtn hidden" aria-label="Reset view" title="Reset view">⟲</button>
       <div id="toast" class="hidden"></div>
     </main>
 
@@ -58,6 +59,7 @@
         </ul>
         <p>Tap a command to add it to the highlighted row. Tap a row to choose where commands go. Tap a placed command to remove it.</p>
         <p>A helper can call itself to repeat forever. The bot stops as soon as the whole garden blooms.</p>
+        <p>Drag the garden to rotate it and pinch to zoom. ⟲ puts the view back. Turns are always from the bot's point of view.</p>
         <button class="ghost close">Got it</button>
       </div>
     </div>
@@ -78,7 +80,9 @@
   <script src="js/engine.js"></script>
   <script src="js/levels.js"></script>
   <script src="js/render.js"></script>
-  <script src="js/game.js"></script>
+  <!-- 3D view replaces the flat one when the phone supports WebGL -->
+  <script type="module" src="js/render3d.js"></script>
+  <script type="module" src="js/game.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

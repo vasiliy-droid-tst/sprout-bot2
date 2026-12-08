@@ -18,7 +18,9 @@ In the repository, go to Settings → Pages → Build and deployment → Source:
 
 - `js/engine.js`: the game rules (no browser code)
 - `js/levels.js`: the 21 levels (open fields)
-- `js/render.js`: the isometric drawing
+- `js/render3d.js`: the 3D view (drag to rotate, pinch to zoom), built on three.js
+- `js/render.js`: the flat isometric view, used if the phone has no WebGL
+- `vendor/three/`: a bundled copy of three.js (MIT licence), so the game works offline
 - `js/game.js`: the interface, animation and saved progress
 - `tests/test.js`: checks that every level can be solved within its slot limits (`node tests/test.js`)
 
