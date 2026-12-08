@@ -22,6 +22,8 @@
     <main id="boardWrap">
       <canvas id="board"></canvas>
       <div id="hint"></div>
+      <div id="gardens" class="hidden"></div>
+      <button id="diceBtn" class="iconbtn" aria-label="Show another random garden" title="Another random garden">🎲</button>
       <button id="viewBtn" class="iconbtn hidden" aria-label="Reset view" title="Reset view">⟲</button>
       <div id="toast" class="hidden"></div>
     </main>
@@ -40,7 +42,11 @@
     <div id="levelSelect" class="overlay hidden">
       <div class="sheet">
         <h2>Gardens</h2>
-        <div id="levelGrid"></div>
+        <h3>Part 1 · Gardener</h3>
+        <div id="levelGrid" class="lgrid"></div>
+        <h3>Part 2 · Explorer <span class="tag">prototype</span></h3>
+        <p class="sub">Fog, sensors and random gardens: build a bot that can handle any garden.</p>
+        <div id="levelGrid2" class="lgrid"></div>
         <button class="ghost close">Close</button>
       </div>
     </div>
@@ -55,8 +61,19 @@
           <li><span class="cmd c-R">↱</span> Turn right</li>
           <li><span class="cmd c-J">⤴</span> Hop forward: up one step, or down any drop</li>
           <li><span class="cmd c-W">💧</span> Water the seed you're standing on</li>
-          <li><span class="cmd c-P1">A</span><span class="cmd c-P2">B</span> Run helper A or B</li>
+          <li><span class="cmd c-P1">A</span><span class="cmd c-P2">B</span><span class="cmd c-P3">C</span> Run a helper</li>
         </ul>
+        <h3>Part 2 · Explorer</h3>
+        <p>The garden is hidden in fog and changes every run. Press <b>Test</b> and your program must water every seed in 5 random gardens in a row. 🎲 shows another sample garden.</p>
+        <p>Tap a placed block to give it a sensor. The block only runs when the sensor is true:</p>
+        <ul class="legend sensors">
+          <li><span class="badge big">🌱</span> standing on a thirsty seed</li>
+          <li><span class="badge big">↑</span> way ahead is flat, so the bot can roll</li>
+          <li><span class="badge big">⤴</span> the bot can hop ahead</li>
+          <li><span class="badge big">⛔</span> blocked ahead: no roll, no hop</li>
+          <li><span class="badge big">◀</span> / <span class="badge big">▶</span> left / right side is open</li>
+        </ul>
+        <p>A helper that calls itself with a sensor is a loop: it repeats while the sensor is true.</p>
         <p>Tap a command to add it to the highlighted row. Tap a row to choose where commands go. Tap a placed command to remove it.</p>
         <p>A helper can call itself to repeat forever. The bot stops as soon as the whole garden blooms.</p>
         <p>Drag the garden to rotate it and pinch to zoom. ⟲ puts the view back. Turns are always from the bot's point of view.</p>
@@ -64,10 +81,14 @@
       </div>
     </div>
 
+    <div id="condOverlay" class="overlay hidden">
+      <div class="sheet" id="condMenu"></div>
+    </div>
+
     <div id="winSheet" class="overlay hidden">
       <div class="sheet center">
         <div class="bigflower">🌼</div>
-        <h2>Garden in bloom!</h2>
+        <h2 id="winTitle">Garden in bloom!</h2>
         <p id="winText"></p>
         <div class="row">
           <button id="replayBtn" class="ghost">Stay</button>
@@ -79,6 +100,7 @@
 
   <script src="js/engine.js"></script>
   <script src="js/levels.js"></script>
+  <script src="js/explorer.js"></script>
   <script src="js/render.js"></script>
   <!-- 3D view replaces the flat one when the phone supports WebGL -->
   <script type="module" src="js/render3d.js"></script>

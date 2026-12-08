@@ -49,6 +49,7 @@ class Renderer3D {
       soil: mat(0xa07a52), soilDark: mat(0x8a5f3a), soilWet: mat(0x6e4b2e),
       stem: mat(0x3f8a35), leaf: mat(0x5cb84a), petal: mat(0xff8fb1), centre: mat(0xffd34d),
     };
+    this.fogMat = new THREE.MeshStandardMaterial({ color: 0xe6ece4, roughness: 1, transparent: true, opacity: 0.92 });
     this.field = new THREE.Group();
     this.scene.add(this.field);
     this.bot = this.makeBot();
@@ -62,7 +63,9 @@ class Renderer3D {
     this.level = level;
     this.field.clear();
     this.plants = new Map();
+    this.tiles = new Map();
     let maxH = 0;
+    const fogGeo = new THREE.BoxGeometry(1.0, 0.32, 1.0);
     const dirtGeo = new THREE.BoxGeometry(GAP, 1, GAP);
     const grassGeo = new THREE.BoxGeometry(GAP, 0.1, GAP);
     const grassMats = TOPS.map(c => mat(c));
@@ -78,6 +81,12 @@ class Renderer3D {
       const grass = new THREE.Mesh(grassGeo, grassMats[Math.min(h, TOPS.length - 1)]);
       grass.position.set(x, top - 0.05, y);
       for (const m of [dirt, grass]) { m.castShadow = true; m.receiveShadow = true; this.field.add(m); }
+      // fog cloud shown over tiles the bot has not sensed yet (Explorer)
+      const fog = new THREE.Mesh(fogGeo, this.fogMat);
+      fog.position.set(x, 0.0, y);
+      fog.visible = false;
+      this.field.add(fog);
+      this.tiles.set(x + ',' + y, { meshes: [dirt, grass], fog, wasHidden: null });
     }));
 
     for (const s of level.seeds) {
@@ -234,7 +243,7 @@ class Renderer3D {
   }
 
   /** bot: {x, y, h, angle (0 = north), lift (2D px), squash, splash, puzzled}; bloomed: Set of "x,y" */
-  draw(b, bloomed, time) {
+  draw(b, bloomed, time, revealed) {
     if (!this.level) return;
     const bot = this.bot;
     const lift = (b.lift || 0) / PX_PER_STEP * STEP;
@@ -258,7 +267,17 @@ class Renderer3D {
     bot.puzzled.visible = (b.puzzled || 0) > 0.05;
     bot.puzzled.material.opacity = Math.min(1, b.puzzled || 0);
 
+    for (const [k, t] of this.tiles) {
+      const hidden = !!revealed && !revealed.has(k);
+      if (hidden === t.wasHidden) continue;
+      t.wasHidden = hidden;
+      for (const m of t.meshes) m.visible = !hidden;
+      t.fog.visible = hidden;
+      t.fog.position.y = 0.16 + ((t.fog.position.x * 7 + t.fog.position.z * 3) % 3) * 0.03;
+    }
+
     for (const [k, p] of this.plants) {
+      p.root.visible = !revealed || revealed.has(k);
       const on = bloomed.has(k);
       p.bloomT += ((on ? 1 : 0) - p.bloomT) * 0.25;   // grow the flower in smoothly
       p.flower.visible = p.bloomT > 0.02;

@@ -49,7 +49,8 @@
     }
 
     /** bot: {x, y, h, angle (radians, 0 = north), squash, splash} ; bloomed: Set of "x,y" ; time: ms */
-    draw(bot, bloomed, time) {
+    draw(bot, bloomed, time, revealed) {
+      this.revealed = revealed || null;
       const { ctx, level } = this;
       if (!level) return;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -68,6 +69,14 @@
     }
 
     tile(x, y, h, seeds, bloomed, time) {
+      if (this.revealed && !this.revealed.has(x + ',' + y)) {
+        // fog: a pale flat tile that hides height and seeds
+        const ctx = this.ctx, p = iso(x, y, 0);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + TW / 2, p.y + TH / 2); ctx.lineTo(p.x, p.y + TH); ctx.lineTo(p.x - TW / 2, p.y + TH / 2);
+        ctx.closePath(); ctx.fillStyle = 'rgba(225,232,222,.95)'; ctx.fill();
+        return;
+      }
       const ctx = this.ctx, p = iso(x, y, h);
       const top = TOPS[Math.min(h, TOPS.length - 1)];
       const depth = h * HH + BASE;

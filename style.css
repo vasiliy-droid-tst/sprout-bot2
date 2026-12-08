@@ -47,6 +47,31 @@ header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
 .cmd.running { outline: 3px solid #ffd54a; outline-offset: 1px; transform: translateY(-2px); }
 .c-F { background: var(--F); } .c-L, .c-R { background: var(--L); } .c-J { background: var(--J); }
 .c-W { background: var(--W); } .c-P1 { background: var(--P1); } .c-P2 { background: var(--P2); }
+.c-P3 { background: #c79a2e; }
+.cmd { position: relative; }
+.badge { position: absolute; right: -5px; top: -6px; min-width: 20px; height: 20px; padding: 0 3px; border-radius: 10px;
+  background: #fffdf6; color: var(--ink); font-size: 12px; line-height: 20px; text-align: center; font-weight: 800;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.badge.big { position: static; display: inline-block; min-width: 28px; height: 28px; line-height: 28px; font-size: 15px; border-radius: 14px; flex: none; }
+.cmd.running.skipped { outline-color: #c9c3b0; opacity: .6; }
+#palette .cmd { width: 42px; height: 46px; }
+#diceBtn { position: absolute; left: 10px; bottom: 10px; font-size: 20px; z-index: 2; display: none; }
+.explorer #diceBtn { display: block; }
+#gardens { position: absolute; left: 0; right: 0; top: 46px; display: flex; justify-content: center; gap: 6px; z-index: 2; pointer-events: none; }
+#gardens .dot { width: 24px; height: 24px; border-radius: 12px; background: #fffdf6; font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; color: var(--muted); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#gardens .dot.now { outline: 2px solid var(--accent); color: var(--ink); }
+#gardens .dot.ok { background: #8fcf6b; color: #fff; }
+#gardens .dot.bad { background: #e36a5c; color: #fff; }
+.menu-title { font-weight: 800; margin-bottom: 8px; }
+.menu-opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px; border-radius: 10px;
+  background: transparent; font-size: 15px; }
+.menu-opt.on { background: #eef5e8; font-weight: 700; }
+.menu-opt.danger { color: #b3412f; margin-top: 4px; border-top: 1px solid #eee; border-radius: 0; }
+.menu-icon { width: 30px; height: 30px; border-radius: 15px; background: #f0ece0; display: flex; align-items: center; justify-content: center; flex: none; font-weight: 800; }
+.sheet h3 { margin: 16px 0 6px; font-size: 15px; }
+.sheet .sub { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.tag { font-size: 11px; background: #f3d98b; border-radius: 6px; padding: 2px 6px; vertical-align: middle; }
 
 #palette { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 #palette .cmd { width: 46px; height: 46px; font-size: 22px; }
@@ -72,10 +97,10 @@ header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
 .legend li { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
 .legend .cmd { width: 32px; height: 32px; font-size: 17px; flex: none; }
 
-#levelGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-#levelGrid button { aspect-ratio: 1; border-radius: var(--radius); background: #ebe7da; font-weight: 800;
+#levelGrid, #levelGrid2 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+#levelGrid button, #levelGrid2 button { aspect-ratio: 1; border-radius: var(--radius); background: #ebe7da; font-weight: 800;
   font-size: 18px; position: relative; }
-#levelGrid button.done { background: #cfe8c0; }
-#levelGrid button.done::after { content: "🌼"; position: absolute; right: 3px; top: 1px; font-size: 13px; }
-#levelGrid button.current { outline: 3px solid var(--accent); }
+#levelGrid button.done, #levelGrid2 button.done { background: #cfe8c0; }
+.lgrid button.done::after { content: "🌼"; position: absolute; right: 3px; top: 1px; font-size: 13px; }
+.lgrid button.current { outline: 3px solid var(--accent); }
 #levelGrid button:disabled { opacity: .4; }
